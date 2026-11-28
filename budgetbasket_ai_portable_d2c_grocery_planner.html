@@ -1,0 +1,3192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15803d">
+  <meta name="description" content="BudgetBasket AI — Inflation-Shielded Monthly D2C Ration &amp; Pantry Subscription Planner for Indian households. Smart groceries. Smarter spending.">
+  <meta property="og:title" content="BudgetBasket AI — Smart Groceries. Smarter Spending.">
+  <meta property="og:description" content="Plan your monthly Indian household grocery basket within a locked budget ceiling. Offline-capable D2C academic prototype.">
+  <meta property="og:type" content="website">
+  <title>BudgetBasket AI | Smart Groceries. Smarter Spending.</title>
+  <!-- Inline SVG Data URI Favicon (Zero external network requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%2315803d%22/%3E%3Cpath%20d%3D%22M18%2028h28l-3%2020a4%204%200%200%201-4%203.4H25a4%204%200%200%201-4-3.4L18%2028z%22%20fill%3D%22%23fafaf7%22/%3E%3Cpath%20d%3D%22M24%2028v-5a8%208%200%200%201%2016%200v5%22%20fill%3D%22none%22%20stroke%3D%22%23bbf7d0%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2239%22%20r%3D%224%22%20fill%3D%22%23d97706%22/%3E%3C/svg%3E">
+  <style>
+    /* =========================================================================
+       BudgetBasket AI — Self-Contained Stylesheet (WCAG 2.1 AA & A4 Print Ready)
+       ========================================================================= */
+    :root {
+      --bg-page: #fafaf7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f2f4ef;
+      --bg-accent-soft: #ecfdf3;
+      --bg-amber-soft: #fffbeb;
+      --bg-danger-soft: #fef2f2;
+      --border-subtle: #dde3d8;
+      --border-strong: #b8c4b0;
+      --text-primary: #142118;
+      --text-secondary: #3f5245;
+      --text-muted: #586b5e;
+      --brand-primary: #15803d;
+      --brand-primary-hover: #166534;
+      --brand-dark: #0f3d22;
+      --brand-accent: #d97706;
+      --danger: #b91c1c;
+      --cat-rice: #d97706;
+      --cat-pulses: #ea580c;
+      --cat-veg: #16a34a;
+      --cat-oil: #0284c7;
+      --cat-dairy: #7c3aed;
+      --shadow-sm: 0 1px 3px rgba(20, 33, 24, 0.06);
+      --shadow-md: 0 6px 20px rgba(20, 33, 24, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --container-max: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--brand-primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      background: var(--brand-dark);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Academic Disclosure Strip */
+    .academic-banner {
+      background: var(--brand-dark);
+      color: #e6f4ea;
+      font-size: 0.8125rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .academic-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-synthetic {
+      background: rgba(255, 255, 255, 0.14);
+      color: #bbf7d0;
+    }
+
+    .badge-green {
+      background: var(--bg-accent-soft);
+      color: var(--brand-primary);
+      border: 1px solid #bbf7d0;
+    }
+
+    .badge-amber {
+      background: var(--bg-amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Sticky Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 250, 247, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-logo:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--brand-primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .primary-nav {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 20px;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .primary-nav.is-open {
+      display: flex;
+    }
+
+    .nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 4px 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-primary);
+      text-decoration: none;
+    }
+
+    @media (min-width: 960px) {
+      .nav-toggle {
+        display: none;
+      }
+      .primary-nav {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        box-shadow: none;
+        gap: 20px;
+      }
+      .nav-links {
+        flex-direction: row;
+        align-items: center;
+        gap: 18px;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+      padding: 8px 13px;
+      font-size: 0.85rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-lg {
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, #f3f8f4 0%, var(--bg-page) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-accent-soft);
+      color: var(--brand-primary);
+      border: 1px solid #bbf7d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .hero-lead {
+      margin: 0 0 20px;
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .hero-visual-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .hero-visual-card svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .hero-journey-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      background: var(--bg-accent-soft);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Sections & Cards */
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-alt {
+      background: var(--bg-subtle);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+      line-height: 1.22;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* How It Works Steps */
+    .steps-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .steps-row {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Configurator Workspace */
+    .planner-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .planner-layout {
+        grid-template-columns: 420px 1fr;
+      }
+    }
+
+    .config-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .config-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .budget-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .currency-prefix {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--brand-primary);
+      background: var(--bg-accent-soft);
+      border: 1px solid #bbf7d0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .number-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--brand-primary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .preset-btn:hover, .preset-btn.is-active {
+      background: var(--bg-accent-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    /* Segmented Controls */
+    .segmented-group {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .segmented-group-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--brand-primary);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    /* Pantry Stock Chips */
+    .stock-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .stock-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .stock-chip[aria-pressed="true"] {
+      background: var(--bg-amber-soft);
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .field-error {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .stale-banner {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-amber-soft);
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Results Dashboard */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .summary-kpis {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .kpi-box.kpi-highlight {
+      background: var(--bg-accent-soft);
+      border-color: #86efac;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0 2px;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* 5-Color Allocation Bar */
+    .alloc-bar {
+      display: flex;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      margin: 12px 0;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .alloc-seg-rice { background: var(--cat-rice); }
+    .alloc-seg-pulses { background: var(--cat-pulses); }
+    .alloc-seg-veg { background: var(--cat-veg); }
+    .alloc-seg-oil { background: var(--cat-oil); }
+    .alloc-seg-dairy { background: var(--cat-dairy); }
+
+    .alloc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8125rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--bg-surface);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Quantity Stepper */
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--bg-accent-soft);
+      border-color: var(--brand-primary);
+    }
+
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* Insights List */
+    .insight-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .insight-list li {
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+    }
+
+    /* QA Status Badges */
+    .status-pass {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    .status-fail {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #7f1d1d;
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--brand-dark);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-left: 4px solid #4ade80;
+    }
+
+    .toast.toast-warn {
+      border-left-color: #fbbf24;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--brand-dark);
+      color: #d1e7d8;
+      padding: 36px 0;
+      font-size: 0.875rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    /* Print-Only Section (Hidden on Screen, Visible on A4 Print) */
+    .print-only-sheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .no-print,
+      .academic-banner,
+      .site-header,
+      .hero,
+      #problem,
+      #how-it-works,
+      .config-card,
+      #why-budgetbasket,
+      #d2c-model,
+      #business-model,
+      #qa-trust,
+      .site-footer,
+      .toast-container {
+        display: none !important;
+      }
+      .print-only-sheet {
+        display: block !important;
+      }
+      .print-header {
+        border-bottom: 2px solid #15803d;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .print-section {
+        margin-bottom: 14px;
+        page-break-inside: avoid;
+      }
+      .print-section h2 {
+        font-size: 12pt;
+        margin: 0 0 6px;
+        color: #14532d;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+      }
+      table {
+        font-size: 9.5pt;
+      }
+      th, td {
+        padding: 5px 7px;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#configurator" class="skip-link">Skip to Grocery Basket Configurator</a>
+
+  <!-- Academic & Privacy Top Banner -->
+  <div class="academic-banner no-print" role="region" aria-label="Academic Prototype Disclosure">
+    <div class="container academic-banner-inner">
+      <span><strong>Academic Prototype</strong> • UPES School of Business (MBA Marketing Capstone) • No Login or Personal Data Required</span>
+      <span class="badge-pill badge-synthetic">Synthetic Academic Demonstration Data</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="BudgetBasket AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9h12l-1.2 10a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 9z"/>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+          </svg>
+        </span>
+        <span>
+          BudgetBasket AI
+          <span class="brand-sub">Smart groceries. Smarter spending.</span>
+        </span>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#configurator">Build My Basket</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#why-budgetbasket">Why BudgetBasket</a></li>
+          <li><a href="#business-model">Business Model</a></li>
+          <li><a href="#qa-trust">QA &amp; Trust</a></li>
+        </ul>
+        <a href="#configurator" class="btn btn-primary btn-sm">Build My Monthly Basket</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="no-print">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">Inflation-Shielded Monthly D2C Ration &amp; Pantry Planner</div>
+          <h1>Lock your grocery budget before impulse spending starts.</h1>
+          <p class="hero-lead">
+            Designed for Indian households, <strong>BudgetBasket AI</strong> turns your fixed monthly kitchen ceiling into a personalized, pantry-checked staple box—keeping transparent budget headroom for fresh mid-month top-ups.
+          </p>
+          <div class="hero-actions">
+            <a href="#configurator" class="btn btn-primary btn-lg">Build My Monthly Basket</a>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">See How It Works</a>
+          </div>
+          <div class="hero-trust-strip">
+            <span class="hero-trust-item">✓ Zero Login or Sign-Up</span>
+            <span class="hero-trust-item">✓ 100% Deterministic Budget Caps</span>
+            <span class="hero-trust-item">✓ Pantry Deduplication Built In</span>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <!-- Inline SVG Monthly Ration Box Graphic -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" width="420" height="290" role="img" aria-label="BudgetBasket AI Monthly Ration Box Illustration">
+            <defs>
+              <linearGradient id="boxFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5f1e6"/>
+                <stop offset="100%" stop-color="#e6dec8"/>
+              </linearGradient>
+              <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d6cbb1"/>
+                <stop offset="100%" stop-color="#c2b494"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="210" cy="264" rx="158" ry="16" fill="#dcfce7"/>
+            <rect x="90" y="54" width="68" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <path d="M106 86h36M106 98h26" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="124" cy="116" r="6" fill="#d97706"/>
+            <rect x="170" y="42" width="62" height="102" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+            <rect x="178" y="34" width="46" height="10" rx="4" fill="#9a3412"/>
+            <circle cx="192" cy="84" r="4" fill="#ea580c"/>
+            <circle cx="208" cy="92" r="4" fill="#ea580c"/>
+            <circle cx="196" cy="102" r="4" fill="#ea580c"/>
+            <circle cx="212" cy="108" r="4" fill="#ea580c"/>
+            <circle cx="272" cy="82" r="34" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+            <path d="M258 88c10-14 22-14 28 0" fill="none" stroke="#dcfce7" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="298" cy="94" r="23" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            <circle cx="255" cy="104" r="17" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+            <rect x="312" y="62" width="44" height="82" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+            <path d="M322 92h24M322 104h16" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="68,126 292,126 292,250 68,250" fill="url(#boxFront)" stroke="#a89b7c" stroke-width="2.5"/>
+            <polygon points="292,126 364,102 364,226 292,250" fill="url(#boxSide)" stroke="#a89b7c" stroke-width="2.5"/>
+            <polygon points="68,126 292,126 278,152 54,152" fill="#e7dfc8" stroke="#a89b7c" stroke-width="2"/>
+            <rect x="116" y="170" width="128" height="58" rx="10" fill="#15803d"/>
+            <path d="M164 196l10 10 22-22" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M148 214h64" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
+            <rect x="276" y="176" width="114" height="44" rx="22" fill="#14532d" stroke="#bbf7d0" stroke-width="2"/>
+            <circle cx="300" cy="198" r="10" fill="#22c55e"/>
+            <path d="M296 198l3 3 6-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M318 193h54M318 203h38" stroke="#dcfce7" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="hero-journey-bar" aria-label="Customer Value Journey">
+            <span>Plan</span> → <span>Personalize</span> → <span>Budget</span> → <span>Build Basket</span> → <span>Review</span> → <span>Buffer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">The Household Kitchen Problem</div>
+          <h2 class="section-title">Why monthly grocery budgets quietly slip out of control</h2>
+          <p class="section-desc">
+            Illustrative project problem framing for urban Indian nuclear families managing recurring staples alongside frequent quick-commerce top-ups.
+          </p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <h3>1. Unplanned Impulse Carts</h3>
+            <p class="section-desc">Browsing open-ended grocery catalogues encourages add-on snacks and non-essentials before core monthly rations are secured.</p>
+          </article>
+          <article class="card">
+            <h3>2. Duplicate Pantry Buying</h3>
+            <p class="section-desc">Reordering rice, dal, or cooking oil without checking existing kitchen jars ties up cash and causes avoidable storage waste.</p>
+          </article>
+          <article class="card">
+            <h3>3. Mid-Month Budget Drift</h3>
+            <p class="section-desc">Without category-level guardrails, early-month bulk buys leave too little headroom for daily milk, curd, and fresh vegetables.</p>
+          </article>
+          <article class="card">
+            <h3>4. Frequent Top-Up Friction</h3>
+            <p class="section-desc">Ad-hoc small orders fragmented across multiple apps make it hard to track daily per-person food expenditure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Simple 5-Step Flow</div>
+          <h2 class="section-title">How BudgetBasket AI builds your monthly box</h2>
+          <p class="section-desc">No spreadsheets or account registration—configure your household rules in under 30 seconds.</p>
+        </div>
+        <div class="steps-row">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Set Budget</h3>
+            <p>Pick a monthly ceiling from ₹2,000 to ₹15,000 in ₹500 steps.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Tell Us Your Household</h3>
+            <p>Select 1 to 5 members to scale monthly pack caps realistically.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Check Your Pantry</h3>
+            <p>Toggle staples already in your kitchen so you never buy duplicates.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3>Choose Priority</h3>
+            <p>Optimize for Affordability, Variety, or Quick-Prep Convenience.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">5</span>
+            <h3>Build Your Basket</h3>
+            <p>Fine-tune pack counts within safe category caps and print your plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Configurator & Results Dashboard -->
+    <section id="configurator" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Working Interactive Prototype</div>
+          <h2 class="section-title">Build &amp; Customize Your Monthly Grocery Basket</h2>
+          <p class="section-desc">
+            All catalogue prices are <strong>synthetic academic demonstration data</strong>. Deterministic arithmetic enforces every budget, dietary, and household pack limit.
+          </p>
+        </div>
+
+        <div class="planner-layout">
+          <!-- Left Column: 5-Input Configurator -->
+          <aside class="config-card" aria-label="Grocery Basket Configuration Form">
+            <div class="config-toolbar">
+              <strong>5-Input Box Configurator</strong>
+              <div style="display:flex; gap:6px;">
+                <button type="button" id="btn-load-demo" class="btn btn-ghost">Load Demo</button>
+                <button type="button" id="btn-reset-plan" class="btn btn-ghost">Reset</button>
+              </div>
+            </div>
+
+            <div id="config-error-box" class="field-error" role="alert" hidden></div>
+
+            <!-- Input 1: Monthly Budget -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="input-budget-number" class="form-label">1. Monthly Grocery Budget</label>
+                <span class="form-hint">₹2,000 – ₹15,000 (step ₹500)</span>
+              </div>
+              <div class="budget-input-row">
+                <span class="currency-prefix" aria-hidden="true">₹</span>
+                <input type="number" id="input-budget-number" class="number-input" min="2000" max="15000" step="500" value="5000" aria-describedby="budget-range-hint">
+              </div>
+              <label for="input-budget-slider" class="sr-only">Monthly Grocery Budget Slider</label>
+              <input type="range" id="input-budget-slider" class="range-slider" min="2000" max="15000" step="500" value="5000">
+              <div id="budget-range-hint" class="preset-row" aria-label="Quick Budget Presets">
+                <button type="button" class="preset-btn" data-preset-budget="2500">₹2,500</button>
+                <button type="button" class="preset-btn is-active" data-preset-budget="5000">₹5,000</button>
+                <button type="button" class="preset-btn" data-preset-budget="7500">₹7,500</button>
+                <button type="button" class="preset-btn" data-preset-budget="10000">₹10,000</button>
+                <button type="button" class="preset-btn" data-preset-budget="15000">₹15,000</button>
+              </div>
+            </div>
+
+            <!-- Input 2: Household Members -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <span id="label-members" class="form-label">2. Household Members</span>
+                <span class="form-hint">Scales max packs (cap × N)</span>
+              </div>
+              <div class="segmented-group" role="group" aria-labelledby="label-members">
+                <button type="button" class="seg-btn" data-member-btn="1" aria-pressed="false">1</button>
+                <button type="button" class="seg-btn" data-member-btn="2" aria-pressed="true">2</button>
+                <button type="button" class="seg-btn" data-member-btn="3" aria-pressed="false">3</button>
+                <button type="button" class="seg-btn" data-member-btn="4" aria-pressed="false">4</button>
+                <button type="button" class="seg-btn" data-member-btn="5" aria-pressed="false">5</button>
+              </div>
+            </div>
+
+            <!-- Input 3: Dietary Preference -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <span id="label-diet" class="form-label">3. Dietary Preference</span>
+                <span class="form-hint">Filters eligible SKUs</span>
+              </div>
+              <div class="segmented-group-3" role="group" aria-labelledby="label-diet">
+                <button type="button" class="seg-btn" data-diet-btn="Vegetarian" aria-pressed="true">Vegetarian</button>
+                <button type="button" class="seg-btn" data-diet-btn="Eggetarian" aria-pressed="false">Eggetarian</button>
+                <button type="button" class="seg-btn" data-diet-btn="Non-Vegetarian" aria-pressed="false">Non-Veg</button>
+              </div>
+            </div>
+
+            <!-- Input 4: Already Have at Home -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <span id="label-pantry" class="form-label">4. Already Have at Home</span>
+                <span class="form-hint">Click to exclude stocked items</span>
+              </div>
+              <div id="pantry-toggle-grid" class="stock-grid" role="group" aria-labelledby="label-pantry"></div>
+            </div>
+
+            <!-- Input 5: Shopping Priority -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <span id="label-priority" class="form-label">5. Shopping Priority</span>
+                <span class="form-hint">Controls pack selection</span>
+              </div>
+              <div class="segmented-group-3" role="group" aria-labelledby="label-priority">
+                <button type="button" class="seg-btn" data-priority-btn="Affordability" aria-pressed="true">Affordability</button>
+                <button type="button" class="seg-btn" data-priority-btn="Variety" aria-pressed="false">Variety</button>
+                <button type="button" class="seg-btn" data-priority-btn="Convenience" aria-pressed="false">Convenience</button>
+              </div>
+            </div>
+
+            <button type="button" id="btn-generate-plan" class="btn btn-primary btn-lg" style="width:100%;">
+              Build My Grocery Basket
+            </button>
+          </aside>
+
+          <!-- Right Column: Results Dashboard -->
+          <div class="results-stack" aria-live="polite">
+            <div id="stale-plan-banner" class="stale-banner" hidden>
+              <span>Inputs changed — recalculate your plan to sync basket &amp; caps.</span>
+              <button type="button" id="btn-stale-recalc" class="btn btn-primary btn-sm">Recalculate Now</button>
+            </div>
+
+            <!-- A. Input Summary & Print CTA -->
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                <div>
+                  <h3 style="margin:0;">Your Monthly Grocery Plan</h3>
+                  <span class="form-hint">Illustrative starting allocation • Synthetic academic prices</span>
+                </div>
+                <button type="button" id="btn-print-report" class="btn btn-secondary btn-sm">
+                  Print / Save as PDF
+                </button>
+              </div>
+              <div id="result-input-summary" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+            </div>
+
+            <!-- C & G. Daily Metrics + Monthly Summary KPIs -->
+            <div class="summary-kpis">
+              <div class="kpi-box">
+                <div class="kpi-label">Monthly Budget</div>
+                <div id="kpi-monthly-budget" class="kpi-value">₹5,000</div>
+                <div class="kpi-sub">Locked ceiling</div>
+              </div>
+              <div class="kpi-box kpi-highlight">
+                <div class="kpi-label">Planned Basket Spend</div>
+                <div id="kpi-planned-spend" class="kpi-value">₹2,990</div>
+                <div class="kpi-sub">Within all category caps</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Remaining Buffer</div>
+                <div id="kpi-remaining-buffer" class="kpi-value">₹2,010</div>
+                <div class="kpi-sub">Headroom for fresh top-ups</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Daily / Person</div>
+                <div id="kpi-daily-person" class="kpi-value">₹83.33</div>
+                <div id="kpi-daily-household" class="kpi-sub">₹166.67 / household / day</div>
+              </div>
+            </div>
+
+            <!-- B & D. Category Allocation Bar & Table -->
+            <div class="card">
+              <h3 style="margin:0 0 4px;">5-Category Budget Allocation (100% Reconciled)</h3>
+              <p class="form-hint" style="margin:0;">
+                Remaining budget headroom is preserved for mid-month fresh-produce top-ups or local price variation—never mislabeled as guaranteed savings.
+              </p>
+              <div id="allocation-bar" class="alloc-bar" role="img" aria-label="Five-category budget allocation chart"></div>
+              <div id="allocation-legend" class="alloc-legend" style="margin-bottom:14px;"></div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th class="num">Share</th>
+                      <th class="num">Category Cap</th>
+                      <th class="num">Planned Spend</th>
+                      <th class="num">Remaining Buffer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="category-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- E & F. Itemized Basket & Interactive Quantity Editor -->
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:10px;">
+                <h3 style="margin:0;">Itemized Monthly Basket (Interactive Editor)</h3>
+                <span class="form-hint">Use − / + to adjust packs within household &amp; category limits</span>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Product (Synthetic SKU)</th>
+                      <th>Category</th>
+                      <th>Pack Size</th>
+                      <th class="num">Unit Price</th>
+                      <th class="num">Quantity</th>
+                      <th class="num">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="basket-table-body"></tbody>
+                </table>
+              </div>
+
+              <div style="margin-top:14px;">
+                <strong style="font-size:0.88rem;">Excluded Products &amp; Reasons:</strong>
+                <div id="excluded-items-list" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;"></div>
+              </div>
+            </div>
+
+            <!-- Smart Explainable Insights -->
+            <div class="card">
+              <h3 style="margin:0 0 10px;">Deterministic Plan Insights</h3>
+              <ul id="smart-insights-list" class="insight-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why BudgetBasket AI -->
+    <section id="why-budgetbasket" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Product Differentiation</div>
+          <h2 class="section-title">Why BudgetBasket AI beats open-ended grocery carts</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Budget-First Architecture</h3>
+            <p class="section-desc">Starts with your household's monthly rupee ceiling first, splitting funds across five staple pillars before suggesting a single SKU.</p>
+          </article>
+          <article class="card">
+            <h3>Pantry Deduplication</h3>
+            <p class="section-desc">Excludes staples already sitting in your kitchen cabinets and visibly preserves that unspent money in your monthly buffer.</p>
+          </article>
+          <article class="card">
+            <h3>Household-Scaled Caps</h3>
+            <p class="section-desc">Caps every item at <code>perPersonCap × N</code> so small households never receive absurd quantities just to exhaust a budget.</p>
+          </article>
+          <article class="card">
+            <h3>Indian Dietary Precision</h3>
+            <p class="section-desc">Dedicated Vegetarian, Eggetarian, and Non-Vegetarian filtering dynamically adjusts protein SKUs across milk, curd, paneer, eggs, and chicken.</p>
+          </article>
+          <article class="card">
+            <h3>Transparent Buffer Headroom</h3>
+            <p class="section-desc">Unallocated rupees are explicitly separated as flexible headroom for local vegetable or dairy top-ups—never inflated into fake "savings" claims.</p>
+          </article>
+          <article class="card">
+            <h3>100% Auditable Arithmetic</h3>
+            <p class="section-desc">Pure deterministic integer logic computes all rupee totals; rule-based explanations are strictly grounded in verified application state.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D2C Subscription Model (Proposed Business Strategy vs Prototype Scope) -->
+    <section id="d2c-model" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Go-To-Market &amp; Subscription Concept</div>
+          <h2 class="section-title">How the D2C Monthly Ration Subscription Operates</h2>
+          <p class="section-desc">
+            Transparent scope boundary: the planner above is a <strong>Working Prototype Feature</strong>; the fulfillment and acquisition mechanics below represent the <strong>Proposed D2C Business Model Strategy</strong>.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge-pill badge-green" style="margin-bottom:10px;">Working Prototype Scope (Live Here)</span>
+            <h3>What This Static Web App Executes Today</h3>
+            <ul style="margin:8px 0 0; padding-left:18px; color:var(--text-secondary);">
+              <li>Interactive 5-input monthly grocery configurator with strict input guardrails.</li>
+              <li>Deterministic 5-category allocation (24% / 16% / 28% / 12% / 20%) and 15-SKU synthetic catalogue.</li>
+              <li>Real-time quantity editor enforcing household, dietary, pantry, and category caps.</li>
+              <li>A4 print/PDF grocery report and live automated QA test runner—offline with zero login.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge-pill badge-amber" style="margin-bottom:10px;">Proposed D2C Business Strategy (Commercial Roadmap)</span>
+            <h3>Planned Commercial Operations (Not Live in Prototype)</h3>
+            <ul style="margin:8px 0 0; padding-left:18px; color:var(--text-secondary);">
+              <li><strong>Monthly Dry-Ration Dispatch:</strong> Scheduled first-week-of-month delivery of grains, pulses, oil, and spices.</li>
+              <li><strong>Periodic Fresh-Produce Fulfilment:</strong> Weekly or bi-weekly micro-drops for perishables, milk, curd, and eggs.</li>
+              <li><strong>Society / RWA Acquisition:</strong> Hyperlocal residential society activations targeting Tier-1/Tier-2 salaried nuclear families.</li>
+              <li><strong>WhatsApp-Assisted Renewal:</strong> Low-friction monthly pantry check-in before locking the next subscription cycle.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Model & Reconciled 3-Year Unit Economics -->
+    <section id="business-model" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">MBA Marketing &amp; Financial Model</div>
+          <h2 class="section-title">Validated D2C Unit Economics &amp; 3-Year Operating Projection</h2>
+          <p class="section-desc">
+            Reconciled to a ₹2,500 Average Order Value (AOV) aligned with our core ₹2,000–₹5,000 household tier. All figures are synthetic academic projections.
+          </p>
+        </div>
+
+        <div class="summary-kpis" style="margin-bottom:20px;">
+          <div class="kpi-box">
+            <div class="kpi-label">Target AOV / Box</div>
+            <div class="kpi-value">₹2,500</div>
+            <div class="kpi-sub">Variable Cost: ₹1,950</div>
+          </div>
+          <div class="kpi-box kpi-highlight">
+            <div class="kpi-label">Gross Contribution</div>
+            <div class="kpi-value">₹550 / box</div>
+            <div class="kpi-sub">22.0% Gross Margin</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">6-Month LTV : CAC</div>
+            <div class="kpi-value">9.4×</div>
+            <div class="kpi-sub">₹3,300 LTV vs ₹350 CAC</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Year-1 Break-Even</div>
+            <div class="kpi-value">1,310 Orders</div>
+            <div class="kpi-sub">₹7,20,000 Y1 Fixed + Mktg</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0;">Three-Year Operating Projection (Recalculated Live)</h3>
+              <span id="sensitivity-label" class="form-hint">100% of Base Order Volume</span>
+            </div>
+            <div style="min-width:240px;">
+              <label for="sensitivity-slider" class="form-label" style="font-size:0.82rem; display:block; margin-bottom:4px;">
+                Order Volume Sensitivity (70% – 130%)
+              </label>
+              <input type="range" id="sensitivity-slider" class="range-slider" min="70" max="130" step="5" value="100">
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Period</th>
+                  <th class="num">Active Orders</th>
+                  <th class="num">Revenue (@ ₹2,500)</th>
+                  <th class="num">Variable Cost (@ ₹1,950)</th>
+                  <th class="num">Gross Contribution (22%)</th>
+                  <th class="num">Fixed + Marketing</th>
+                  <th class="num">Operating Surplus (EBITDA)</th>
+                </tr>
+              </thead>
+              <tbody id="pnl-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QA & Trust / Responsible AI Governance -->
+    <section id="qa-trust" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Responsible AI &amp; Verification</div>
+          <h2 class="section-title">Automated QA Suite &amp; AI Integrity Log</h2>
+          <p class="section-desc">
+            Every calculation rule, boundary guardrail, and MBA human override is verified directly inside the browser with zero hard-coded pass badges.
+          </p>
+        </div>
+
+        <!-- Live Automated QA Panel -->
+        <div class="card" style="margin-bottom:22px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0 0 4px;">Live Automated QA Verification</h3>
+              <span id="qa-overall-badge" class="status-pass">Running verification...</span>
+            </div>
+            <button type="button" id="btn-run-qa" class="btn btn-secondary btn-sm">Re-Run All QA Tests</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Test Suite</th>
+                  <th class="num">Assertions</th>
+                  <th>Status</th>
+                  <th>Verification Summary</th>
+                </tr>
+              </thead>
+              <tbody id="qa-results-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AI Integrity Log -->
+        <div class="card">
+          <h3 style="margin:0 0 6px;">AI Integrity Log &amp; Documented Human MBA Overrides</h3>
+          <p class="form-hint" style="margin:0 0 12px;">
+            Privacy rule: Zero real personal data (names, phone numbers, addresses, UPI/card IDs) was ever entered into AI tools or requested by this application.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Governance Category</th>
+                  <th>Initial AI Flaw / Bias Identified</th>
+                  <th>Human MBA Override / Engineering Fix</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="integrity-log-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Academic Disclosures -->
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-size:1.05rem; color:#ffffff;">BudgetBasket AI — Smart groceries. Smarter spending.</strong>
+        <p style="margin:8px 0 0;">
+          Academic Prototype • Synthetic Prices &amp; Data • No Real Personal Data Required • Not Medical or Nutritional Advice. Prices, pack sizes, and financial projections are synthetic academic figures for MBA capstone demonstration and should not be interpreted as current retail prices.
+        </p>
+      </div>
+      <div>
+        <strong style="color:#ffffff;">Privacy &amp; Architecture Guarantee</strong>
+        <p style="margin:8px 0 0;">
+          100% static client-side application. Runs offline via <code>index.html</code>, local HTTP servers, or standard static hosts without login, cookies, tracking scripts, or external API calls.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <!-- Print / PDF Report Layout (A4 Portrait) -->
+  <section class="print-only-sheet" aria-label="Printable Monthly Grocery Report">
+    <div class="print-header">
+      <div>
+        <h1 style="margin:0; font-size:18pt; color:#14532d;">BudgetBasket AI — Monthly Grocery Plan</h1>
+        <div style="font-size:9.5pt; color:#334155;">Smart groceries. Smarter spending. • Inflation-Shielded D2C Ration Planner</div>
+      </div>
+      <div id="print-timestamp" style="font-size:8.5pt; color:#475569;"></div>
+    </div>
+
+    <div class="print-section">
+      <h2>1. Configuration Summary</h2>
+      <p id="print-config-summary" style="margin:0;"></p>
+    </div>
+
+    <div class="print-section">
+      <h2>2. Five-Category Budget Allocation</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th class="num">Share</th>
+            <th class="num">Category Cap</th>
+            <th class="num">Planned Spend</th>
+            <th class="num">Remaining Buffer</th>
+          </tr>
+        </thead>
+        <tbody id="print-category-body"></tbody>
+      </table>
+    </div>
+
+    <div class="print-section">
+      <h2>3. Itemized Monthly Grocery Basket</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Product &amp; Pack Size</th>
+            <th>Category</th>
+            <th class="num">Qty</th>
+            <th class="num">Unit Price</th>
+            <th class="num">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="print-basket-body"></tbody>
+      </table>
+    </div>
+
+    <div class="print-section">
+      <h2>4. Monthly Totals &amp; Remaining Buffer</h2>
+      <p id="print-totals-line" style="font-weight:700; margin:0;"></p>
+      <p style="font-size:8.5pt; color:#475569; margin:4px 0 0;">
+        Note: Remaining budget headroom is preserved for fresh-produce top-ups or local price variation and is not guaranteed retail savings.
+      </p>
+    </div>
+
+    <div class="print-section">
+      <h2>5. Deterministic Plan Insights</h2>
+      <ul id="print-insights-list" style="margin:0; padding-left:18px;"></ul>
+    </div>
+
+    <div class="print-section" style="border-top:1px solid #94a3b8; padding-top:8px; font-size:8.5pt; color:#475569;">
+      <strong>Academic Prototype Disclaimer:</strong> Synthetic prices and academic demonstration data only. No real personal data required or stored. Not medical or nutritional advice.
+    </div>
+  </section>
+
+  <!-- Self-Contained Vanilla JavaScript Application -->
+  <script>
+    /* =========================================================================
+       MODULE 1: DATA LAYER (15-SKU Synthetic Catalogue, Unit Economics & Log)
+       ========================================================================= */
+    (function (root) {
+      'use strict';
+
+      var CATEGORIES = [
+        { id: 'rice_flour', name: 'Rice & Flour', share: 24, colorClass: 'alloc-seg-rice', hex: '#d97706' },
+        { id: 'pulses_grains', name: 'Pulses & Grains', share: 16, colorClass: 'alloc-seg-pulses', hex: '#ea580c' },
+        { id: 'veg_fruits', name: 'Vegetables & Fruits', share: 28, colorClass: 'alloc-seg-veg', hex: '#16a34a' },
+        { id: 'oil_spices', name: 'Oil & Spices', share: 12, colorClass: 'alloc-seg-oil', hex: '#0284c7' },
+        { id: 'dairy_protein', name: 'Dairy & Protein', share: 20, colorClass: 'alloc-seg-dairy', hex: '#7c3aed' }
+      ];
+
+      // Validated 15-SKU Synthetic Academic Catalogue
+      var CATALOGUE = [
+        { id: 'SKU-01', name: 'Basmati / Sona Masoori Rice', pack: '1 kg', price: 65, category: 'rice_flour', diet: 'veg', convenience: false, perPersonCap: 2, stockKey: 'rice' },
+        { id: 'SKU-02', name: 'Whole Wheat Chakki Atta', pack: '1 kg', price: 45, category: 'rice_flour', diet: 'veg', convenience: false, perPersonCap: 2, stockKey: 'atta' },
+        { id: 'SKU-03', name: 'Poha / Rolled Oats', pack: '500 g', price: 40, category: 'pulses_grains', diet: 'veg', convenience: true, perPersonCap: 1, stockKey: 'poha' },
+        { id: 'SKU-04', name: 'Kabuli / Kala Chana', pack: '1 kg', price: 90, category: 'pulses_grains', diet: 'veg', convenience: false, perPersonCap: 1, stockKey: 'chana' },
+        { id: 'SKU-05', name: 'Toor / Moong Dal', pack: '1 kg', price: 120, category: 'pulses_grains', diet: 'veg', convenience: false, perPersonCap: 1, stockKey: 'dal' },
+        { id: 'SKU-06', name: 'Pre-Cut Stir-Fry Veggies', pack: '500 g', price: 55, category: 'veg_fruits', diet: 'veg', convenience: true, perPersonCap: 2, stockKey: 'cut_veg' },
+        { id: 'SKU-07', name: 'Seasonal Mixed Vegetables', pack: '1 kg', price: 60, category: 'veg_fruits', diet: 'veg', convenience: false, perPersonCap: 3, stockKey: 'veg' },
+        { id: 'SKU-08', name: 'Seasonal Fresh Fruits', pack: '1 kg', price: 100, category: 'veg_fruits', diet: 'veg', convenience: false, perPersonCap: 2, stockKey: 'fruit' },
+        { id: 'SKU-09', name: 'Everyday Masala Combo', pack: '100 g', price: 50, category: 'oil_spices', diet: 'veg', convenience: false, perPersonCap: 1, stockKey: 'spices' },
+        { id: 'SKU-10', name: 'Cold-Pressed Cooking Oil', pack: '1 L', price: 150, category: 'oil_spices', diet: 'veg', convenience: false, perPersonCap: 1, stockKey: 'oil' },
+        { id: 'SKU-11', name: 'Fresh Dahi / Curd', pack: '500 g', price: 45, category: 'dairy_protein', diet: 'veg', convenience: false, perPersonCap: 2, stockKey: 'curd' },
+        { id: 'SKU-12', name: 'Toned Milk', pack: '1 L', price: 60, category: 'dairy_protein', diet: 'veg', convenience: false, perPersonCap: 4, stockKey: 'milk' },
+        { id: 'SKU-13', name: 'Farm Eggs', pack: '12-pack', price: 84, category: 'dairy_protein', diet: 'egg', convenience: true, perPersonCap: 2, stockKey: 'eggs' },
+        { id: 'SKU-14', name: 'Fresh Malai Paneer', pack: '200 g', price: 90, category: 'dairy_protein', diet: 'veg', convenience: true, perPersonCap: 2, stockKey: 'paneer' },
+        { id: 'SKU-15', name: 'Curry-Cut Chicken', pack: '500 g', price: 180, category: 'dairy_protein', diet: 'nonveg', convenience: false, perPersonCap: 2, stockKey: 'chicken' }
+      ];
+
+      var PANTRY_TOGGLES = [
+        { key: 'rice', label: 'Rice' },
+        { key: 'atta', label: 'Atta' },
+        { key: 'poha', label: 'Poha / Oats' },
+        { key: 'dal', label: 'Dal' },
+        { key: 'chana', label: 'Chana' },
+        { key: 'oil', label: 'Cooking Oil' },
+        { key: 'spices', label: 'Spices' },
+        { key: 'milk', label: 'Milk' },
+        { key: 'curd', label: 'Curd' },
+        { key: 'paneer', label: 'Paneer' },
+        { key: 'eggs', label: 'Eggs' },
+        { key: 'veg', label: 'Mixed Veggies' }
+      ];
+
+      var UNIT_ECONOMICS = {
+        aov: 2500,
+        variableCostPerBox: 1950,
+        cac: 350,
+        retentionMonths: 6,
+        baseProjections: [
+          { year: 'Year 1', orders: 1500, fixedMarketing: 720000 },
+          { year: 'Year 2', orders: 3600, fixedMarketing: 1200000 },
+          { year: 'Year 3', orders: 7200, fixedMarketing: 2000000 }
+        ]
+      };
+
+      var INTEGRITY_LOG = [
+        {
+          type: 'Caught Error 1 (Logic)',
+          flaw: 'Initial greedy allocation loop ordered items by lowest price up to a flat cap of 10, producing 9 packs (900 g) of spices and 10 kg of atta for 2 people.',
+          correction: 'Enforced household-scaled monthly pack caps (perPersonCap × N) so quantities reflect realistic Indian consumption and leave surplus as unallocated buffer.',
+          status: 'Overridden & Verified'
+        },
+        {
+          type: 'Caught Error 2 (Finance)',
+          flaw: 'Initial P&L used a ₹1,000 AOV and ₹16.6k/month fixed cost that contradicted the ₹2,000–₹15,000 basket planner and omitted marketing CAC.',
+          correction: 'Reconciled AOV to ₹2,500, gross margin to 22% (₹550 contribution/box), Year-1 fixed/marketing overhead to ₹7,20,000, and modeled CAC (₹350) & 6-month LTV (₹3,300).',
+          status: 'Overridden & Verified'
+        },
+        {
+          type: 'Corrected Bias (Cultural)',
+          flaw: 'Initial dietary selector offered Vegetarian / Other / No preference while all 10 SKUs were vegetarian, making the filter non-functional.',
+          correction: 'Localized options to Vegetarian / Eggetarian / Non-Vegetarian and expanded catalogue to 15 SKUs including Farm Eggs (SKU-13), Paneer (SKU-14), and Chicken (SKU-15).',
+          status: 'Bias Corrected'
+        },
+        {
+          type: 'Human Override (Positioning)',
+          flaw: 'Initial framing positioned the project as a standalone utility calculator rather than an Indian D2C venture.',
+          correction: 'Repositioned BudgetBasket AI as an Inflation-Shielded Monthly D2C Ration & Pantry Subscription Planner with clear separation between prototype features and proposed D2C operations.',
+          status: 'MBA Human Override'
+        }
+      ];
+
+      root.BB_DATA = {
+        CATEGORIES: CATEGORIES,
+        CATALOGUE: CATALOGUE,
+        PANTRY_TOGGLES: PANTRY_TOGGLES,
+        UNIT_ECONOMICS: UNIT_ECONOMICS,
+        INTEGRITY_LOG: INTEGRITY_LOG
+      };
+    })(window);
+
+    /* =========================================================================
+       MODULE 2: DETERMINISTIC CALCULATION & BASKET ENGINE
+       ========================================================================= */
+    (function (root) {
+      'use strict';
+
+      var Data = root.BB_DATA;
+      var VALID_DIETS = ['Vegetarian', 'Eggetarian', 'Non-Vegetarian'];
+      var VALID_PRIORITIES = ['Affordability', 'Variety', 'Convenience'];
+
+      function formatINR(amount, decimals) {
+        var d = typeof decimals === 'number' ? decimals : 0;
+        var num = Number(amount);
+        if (!Number.isFinite(num)) return '₹0';
+        var fixed = num.toFixed(d);
+        var parts = fixed.split('.');
+        var intPart = parts[0];
+        var isNeg = intPart.startsWith('-');
+        if (isNeg) intPart = intPart.slice(1);
+        var lastThree = intPart.slice(-3);
+        var otherNumbers = intPart.slice(0, -3);
+        if (otherNumbers !== '') {
+          lastThree = ',' + lastThree;
+        }
+        var formatted = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree;
+        return (isNeg ? '-₹' : '₹') + formatted + (parts.length > 1 ? '.' + parts[1] : '');
+      }
+
+      function validateInputs(raw) {
+        var errors = [];
+        if (!raw || typeof raw !== 'object') {
+          return { valid: false, errors: ['Configuration object is missing.'] };
+        }
+
+        var budget = Number(raw.budget);
+        if (
+          raw.budget === '' ||
+          raw.budget === null ||
+          raw.budget === undefined ||
+          typeof raw.budget === 'boolean' ||
+          !Number.isFinite(budget) ||
+          !Number.isInteger(budget)
+        ) {
+          errors.push('Monthly budget must be a whole rupee integer between ₹2,000 and ₹15,000.');
+        } else if (budget < 2000 || budget > 15000) {
+          errors.push('Monthly budget must be between ₹2,000 and ₹15,000.');
+        } else if (budget % 500 !== 0) {
+          errors.push('Monthly budget must be in ₹500 increments (e.g., ₹2,500, ₹5,000).');
+        }
+
+        var members = Number(raw.members);
+        if (
+          raw.members === '' ||
+          raw.members === null ||
+          raw.members === undefined ||
+          typeof raw.members === 'boolean' ||
+          !Number.isFinite(members) ||
+          !Number.isInteger(members) ||
+          members < 1 ||
+          members > 5
+        ) {
+          errors.push('Household members must be a whole number from 1 to 5.');
+        }
+
+        var diet = raw.diet;
+        if (VALID_DIETS.indexOf(diet) === -1) {
+          errors.push('Dietary preference must be Vegetarian, Eggetarian, or Non-Vegetarian.');
+        }
+
+        var priority = raw.priority;
+        if (VALID_PRIORITIES.indexOf(priority) === -1) {
+          errors.push('Shopping priority must be Affordability, Variety, or Convenience.');
+        }
+
+        var stockedKeys = Array.isArray(raw.stockedKeys)
+          ? raw.stockedKeys.filter(function (k) { return typeof k === 'string'; })
+          : [];
+
+        if (errors.length > 0) {
+          return { valid: false, errors: errors };
+        }
+
+        return {
+          valid: true,
+          errors: [],
+          clean: {
+            budget: budget,
+            members: members,
+            diet: diet,
+            priority: priority,
+            stockedKeys: stockedKeys
+          }
+        };
+      }
+
+      function allocateCategoryCaps(budget) {
+        var cats = Data.CATEGORIES;
+        var rawCaps = cats.map(function (c) {
+          return {
+            id: c.id,
+            name: c.name,
+            share: c.share,
+            colorClass: c.colorClass,
+            hex: c.hex,
+            cap: Math.round((budget * c.share) / 100)
+          };
+        });
+
+        var sum = rawCaps.reduce(function (acc, item) { return acc + item.cap; }, 0);
+        var diff = budget - sum;
+        if (diff !== 0) {
+          var largestIdx = 0;
+          for (var i = 1; i < rawCaps.length; i++) {
+            if (rawCaps[i].share > rawCaps[largestIdx].share) {
+              largestIdx = i;
+            }
+          }
+          rawCaps[largestIdx].cap += diff;
+        }
+
+        return rawCaps;
+      }
+
+      function isSkuEligibleForDiet(sku, diet) {
+        if (diet === 'Vegetarian') {
+          return sku.diet === 'veg';
+        }
+        if (diet === 'Eggetarian') {
+          return sku.diet === 'veg' || sku.diet === 'egg';
+        }
+        if (diet === 'Non-Vegetarian') {
+          return sku.diet === 'veg' || sku.diet === 'egg' || sku.diet === 'nonveg';
+        }
+        return false;
+      }
+
+      function sortItemsByPriority(items, priority) {
+        var copy = items.slice();
+        copy.sort(function (a, b) {
+          if (priority === 'Affordability') {
+            if (a.price !== b.price) return a.price - b.price;
+            return a.id.localeCompare(b.id);
+          }
+          if (priority === 'Convenience') {
+            if (a.convenience !== b.convenience) return a.convenience ? -1 : 1;
+            if (a.price !== b.price) return a.price - b.price;
+            return a.id.localeCompare(b.id);
+          }
+          return a.id.localeCompare(b.id);
+        });
+        return copy;
+      }
+
+      function generatePlan(rawInputs) {
+        var check = validateInputs(rawInputs);
+        if (!check.valid) {
+          return { ok: false, errors: check.errors };
+        }
+
+        var input = check.clean;
+        var categoryCaps = allocateCategoryCaps(input.budget);
+        var dailyHousehold = input.budget / 30;
+        var dailyPerPerson = input.budget / (30 * input.members);
+
+        var stockedSet = {};
+        input.stockedKeys.forEach(function (k) { stockedSet[k] = true; });
+
+        var excludedItems = [];
+        var quantities = {};
+
+        Data.CATALOGUE.forEach(function (sku) {
+          quantities[sku.id] = 0;
+          if (stockedSet[sku.stockKey]) {
+            excludedItems.push({
+              sku: sku,
+              reason: 'Already stocked at home'
+            });
+          } else if (!isSkuEligibleForDiet(sku, input.diet)) {
+            excludedItems.push({
+              sku: sku,
+              reason: 'Excluded by ' + input.diet + ' preference'
+            });
+          }
+        });
+
+        categoryCaps.forEach(function (cat) {
+          var remainingCap = cat.cap;
+          var eligible = Data.CATALOGUE.filter(function (sku) {
+            return (
+              sku.category === cat.id &&
+              !stockedSet[sku.stockKey] &&
+              isSkuEligibleForDiet(sku, input.diet)
+            );
+          });
+
+          if (eligible.length === 0) return;
+
+          var ordered = sortItemsByPriority(eligible, input.priority);
+
+          if (input.priority === 'Variety') {
+            var addedInPass = true;
+            while (addedInPass) {
+              addedInPass = false;
+              for (var i = 0; i < ordered.length; i++) {
+                var item = ordered[i];
+                var maxQty = item.perPersonCap * input.members;
+                if (quantities[item.id] < maxQty && item.price <= remainingCap) {
+                  quantities[item.id] += 1;
+                  remainingCap -= item.price;
+                  addedInPass = true;
+                }
+              }
+            }
+          } else {
+            // Pass 1: Baseline 1 pack of each eligible item if affordable
+            for (var j = 0; j < ordered.length; j++) {
+              var baseItem = ordered[j];
+              var baseMax = baseItem.perPersonCap * input.members;
+              if (quantities[baseItem.id] < baseMax && baseItem.price <= remainingCap) {
+                quantities[baseItem.id] += 1;
+                remainingCap -= baseItem.price;
+              }
+            }
+            // Pass 2: Top up in priority order up to household-scaled cap
+            for (var k = 0; k < ordered.length; k++) {
+              var topItem = ordered[k];
+              var topMax = topItem.perPersonCap * input.members;
+              while (quantities[topItem.id] < topMax && topItem.price <= remainingCap) {
+                quantities[topItem.id] += 1;
+                remainingCap -= topItem.price;
+              }
+            }
+          }
+        });
+
+        return buildPlanSnapshot(input, categoryCaps, dailyHousehold, dailyPerPerson, quantities, excludedItems);
+      }
+
+      function buildPlanSnapshot(input, categoryCaps, dailyHousehold, dailyPerPerson, quantities, excludedItems) {
+        var categoryBreakdown = categoryCaps.map(function (cat) {
+          var catItems = Data.CATALOGUE.filter(function (sku) { return sku.category === cat.id; });
+          var spend = catItems.reduce(function (sum, sku) {
+            return sum + (quantities[sku.id] || 0) * sku.price;
+          }, 0);
+          return {
+            id: cat.id,
+            name: cat.name,
+            share: cat.share,
+            colorClass: cat.colorClass,
+            hex: cat.hex,
+            cap: cat.cap,
+            spend: spend,
+            buffer: cat.cap - spend
+          };
+        });
+
+        var basketLines = [];
+        Data.CATALOGUE.forEach(function (sku) {
+          var qty = quantities[sku.id] || 0;
+          var maxQty = sku.perPersonCap * input.members;
+          var stocked = input.stockedKeys.indexOf(sku.stockKey) !== -1;
+          var dietOk = isSkuEligibleForDiet(sku, input.diet);
+          if (qty > 0 || (!stocked && dietOk)) {
+            var catMeta = Data.CATEGORIES.find(function (c) { return c.id === sku.category; });
+            basketLines.push({
+              sku: sku,
+              categoryName: catMeta ? catMeta.name : sku.category,
+              qty: qty,
+              maxQty: maxQty,
+              subtotal: qty * sku.price,
+              eligible: !stocked && dietOk
+            });
+          }
+        });
+
+        var totalSpend = categoryBreakdown.reduce(function (acc, c) { return acc + c.spend; }, 0);
+        var remainingBuffer = input.budget - totalSpend;
+
+        var snapshot = {
+          ok: true,
+          inputs: input,
+          dailyHousehold: dailyHousehold,
+          dailyPerPerson: dailyPerPerson,
+          categoryBreakdown: categoryBreakdown,
+          basketLines: basketLines,
+          quantities: Object.assign({}, quantities),
+          excludedItems: excludedItems,
+          totalSpend: totalSpend,
+          remainingBuffer: remainingBuffer
+        };
+
+        snapshot.insights = generateInsights(snapshot);
+        return snapshot;
+      }
+
+      function attemptQuantityChange(plan, skuId, delta) {
+        if (!plan || !plan.ok) {
+          return { allowed: false, reason: 'Generate a grocery plan before adjusting quantities.' };
+        }
+        var sku = Data.CATALOGUE.find(function (item) { return item.id === skuId; });
+        if (!sku) {
+          return { allowed: false, reason: 'Unknown product SKU.' };
+        }
+
+        var input = plan.inputs;
+        var currentQty = plan.quantities[skuId] || 0;
+        var nextQty = currentQty + delta;
+
+        if (nextQty < 0) {
+          return { allowed: false, reason: 'Quantity cannot be less than 0 packs.' };
+        }
+
+        if (input.stockedKeys.indexOf(sku.stockKey) !== -1 && nextQty > 0) {
+          return {
+            allowed: false,
+            reason: sku.name + ' is marked as already stocked at home. Uncheck it in Pantry Stock first.'
+          };
+        }
+
+        if (!isSkuEligibleForDiet(sku, input.diet) && nextQty > 0) {
+          return {
+            allowed: false,
+            reason: sku.name + ' is excluded under your ' + input.diet + ' preference.'
+          };
+        }
+
+        var maxQty = sku.perPersonCap * input.members;
+        if (nextQty > maxQty) {
+          return {
+            allowed: false,
+            reason: 'Household cap reached: maximum ' + maxQty + ' pack(s) of ' + sku.name + ' for ' + input.members + ' member(s) (' + sku.perPersonCap + '/person).'
+          };
+        }
+
+        var catInfo = plan.categoryBreakdown.find(function (c) { return c.id === sku.category; });
+        var projectedCatSpend = catInfo.spend + delta * sku.price;
+        if (projectedCatSpend > catInfo.cap) {
+          return {
+            allowed: false,
+            reason: 'Adding 1 pack (' + formatINR(sku.price) + ') exceeds the ' + catInfo.name + ' cap of ' + formatINR(catInfo.cap) + ' (current spend: ' + formatINR(catInfo.spend) + ').'
+          };
+        }
+
+        var projectedTotal = plan.totalSpend + delta * sku.price;
+        if (projectedTotal > input.budget) {
+          return {
+            allowed: false,
+            reason: 'Adding this item exceeds your monthly budget of ' + formatINR(input.budget) + '.'
+          };
+        }
+
+        var updatedQuantities = Object.assign({}, plan.quantities);
+        updatedQuantities[skuId] = nextQty;
+
+        var categoryCaps = allocateCategoryCaps(input.budget);
+        var updatedPlan = buildPlanSnapshot(
+          input,
+          categoryCaps,
+          plan.dailyHousehold,
+          plan.dailyPerPerson,
+          updatedQuantities,
+          plan.excludedItems
+        );
+
+        return { allowed: true, plan: updatedPlan };
+      }
+
+      function generateInsights(plan) {
+        var insights = [];
+        var input = plan.inputs;
+
+        var stockedExcluded = plan.excludedItems.filter(function (e) {
+          return e.reason === 'Already stocked at home';
+        });
+        if (stockedExcluded.length > 0) {
+          var names = stockedExcluded.map(function (e) { return e.sku.name; }).join(', ');
+          insights.push(
+            'Pantry deduplication active: ' + stockedExcluded.length + ' item(s) (' + names + ') were excluded so you avoid duplicate spending.'
+          );
+        } else {
+          insights.push(
+            'Full pantry replenishment mode: no items were marked as stocked at home, so all eligible staples are included.'
+          );
+        }
+
+        var sortedByBuffer = plan.categoryBreakdown.slice().sort(function (a, b) {
+          return b.buffer - a.buffer;
+        });
+        var topBufferCat = sortedByBuffer[0];
+        if (topBufferCat && topBufferCat.buffer > 0) {
+          insights.push(
+            topBufferCat.name + ' holds the largest unallocated buffer (' + formatINR(topBufferCat.buffer) + ' of ' + formatINR(topBufferCat.cap) + '), giving room for mid-month local top-ups.'
+          );
+        }
+
+        insights.push(
+          'For ' + input.members + ' household member(s), your ' + formatINR(input.budget) + ' monthly ceiling equals ' +
+          formatINR(plan.dailyPerPerson, 2) + '/person/day (' + formatINR(plan.dailyHousehold, 2) + '/household/day across 30 days).'
+        );
+
+        var dietNote = input.diet === 'Vegetarian'
+          ? 'Vegetarian filter excluded Farm Eggs and Curry-Cut Chicken while utilizing Toned Milk, Curd, and Malai Paneer for protein.'
+          : input.diet === 'Eggetarian'
+            ? 'Eggetarian filter included Farm Eggs alongside dairy proteins while excluding Curry-Cut Chicken.'
+            : 'Non-Vegetarian filter unlocked all 15 catalogue SKUs including Farm Eggs and Curry-Cut Chicken.';
+
+        var priorityNote = input.priority === 'Affordability'
+          ? 'Affordability priority favored lower unit-price packs first within household caps.'
+          : input.priority === 'Variety'
+            ? 'Variety priority distributed quantities evenly across eligible items in each category.'
+            : 'Convenience priority prioritized ready-to-cook/quick-prep items (Poha/Oats, Pre-Cut Veggies, Paneer, Eggs).';
+
+        insights.push(dietNote + ' ' + priorityNote);
+
+        return insights;
+      }
+
+      root.BB_ENGINE = {
+        VALID_DIETS: VALID_DIETS,
+        VALID_PRIORITIES: VALID_PRIORITIES,
+        formatINR: formatINR,
+        validateInputs: validateInputs,
+        allocateCategoryCaps: allocateCategoryCaps,
+        isSkuEligibleForDiet: isSkuEligibleForDiet,
+        generatePlan: generatePlan,
+        attemptQuantityChange: attemptQuantityChange,
+        generateInsights: generateInsights
+      };
+    })(window);
+
+    /* =========================================================================
+       MODULE 3: FINANCIAL MODEL ENGINE (Unit Economics & 3-Year Sensitivity)
+       ========================================================================= */
+    (function (root) {
+      'use strict';
+
+      var Data = root.BB_DATA;
+
+      function calculateUnitEconomics() {
+        var ue = Data.UNIT_ECONOMICS;
+        var contributionPerBox = ue.aov - ue.variableCostPerBox;
+        var grossMarginPct = (contributionPerBox / ue.aov) * 100;
+        var sixMonthLtv = contributionPerBox * ue.retentionMonths;
+        var ltvToCac = Number((sixMonthLtv / ue.cac).toFixed(1));
+        var year1Fixed = ue.baseProjections[0].fixedMarketing;
+        var year1BreakEvenOrders = Math.ceil(year1Fixed / contributionPerBox);
+
+        return {
+          aov: ue.aov,
+          variableCostPerBox: ue.variableCostPerBox,
+          contributionPerBox: contributionPerBox,
+          grossMarginPct: grossMarginPct,
+          cac: ue.cac,
+          retentionMonths: ue.retentionMonths,
+          sixMonthLtv: sixMonthLtv,
+          ltvToCac: ltvToCac,
+          year1BreakEvenOrders: year1BreakEvenOrders
+        };
+      }
+
+      function calculateThreeYearProjection(volumePct) {
+        var pct = Number(volumePct);
+        if (!Number.isFinite(pct) || pct < 70 || pct > 130) {
+          pct = 100;
+        }
+        var multiplier = pct / 100;
+        var ue = Data.UNIT_ECONOMICS;
+
+        var rows = ue.baseProjections.map(function (row) {
+          var orders = Math.round(row.orders * multiplier);
+          var revenue = orders * ue.aov;
+          var variableCost = orders * ue.variableCostPerBox;
+          var grossContribution = revenue - variableCost;
+          var fixedMarketing = row.fixedMarketing;
+          var operatingSurplus = grossContribution - fixedMarketing;
+          return {
+            year: row.year,
+            orders: orders,
+            revenue: revenue,
+            variableCost: variableCost,
+            grossContribution: grossContribution,
+            fixedMarketing: fixedMarketing,
+            operatingSurplus: operatingSurplus
+          };
+        });
+
+        return {
+          volumePct: pct,
+          rows: rows
+        };
+      }
+
+      root.BB_FINANCE = {
+        calculateUnitEconomics: calculateUnitEconomics,
+        calculateThreeYearProjection: calculateThreeYearProjection
+      };
+    })(window);
+
+    /* =========================================================================
+       MODULE 4: AUTOMATED QA VERIFICATION SUITE (Live Assertions)
+       ========================================================================= */
+    (function (root) {
+      'use strict';
+
+      var Data = root.BB_DATA;
+      var Engine = root.BB_ENGINE;
+      var Finance = root.BB_FINANCE;
+
+      function runAllTests() {
+        var suites = [];
+
+        // Suite 1: 135 Budget x Household combinations
+        var matrixTotal = 0;
+        var matrixPassed = 0;
+        var matrixFailures = [];
+        for (var b = 2000; b <= 15000; b += 500) {
+          for (var n = 1; n <= 5; n++) {
+            matrixTotal++;
+            var plan = Engine.generatePlan({
+              budget: b,
+              members: n,
+              diet: 'Non-Vegetarian',
+              stockedKeys: [],
+              priority: 'Affordability'
+            });
+            var capSum = plan.categoryBreakdown.reduce(function (s, c) { return s + c.cap; }, 0);
+            var allNonNeg = plan.categoryBreakdown.every(function (c) { return c.cap >= 0 && Number.isInteger(c.cap); });
+            var capsRespected = plan.categoryBreakdown.every(function (c) { return c.spend <= c.cap; });
+            var qtyRespected = plan.basketLines.every(function (line) { return line.qty <= line.maxQty && line.qty >= 0; });
+            if (plan.ok && capSum === b && allNonNeg && capsRespected && qtyRespected && plan.totalSpend <= b) {
+              matrixPassed++;
+            } else {
+              matrixFailures.push('Failed at B=' + b + ', N=' + n);
+            }
+          }
+        }
+        suites.push({
+          name: '135 Budget × Household Matrix (₹2,000–₹15,000 × 1–5)',
+          passed: matrixPassed,
+          total: matrixTotal,
+          status: matrixPassed === matrixTotal ? 'PASS' : 'FAIL',
+          details: matrixFailures.length ? matrixFailures[0] : 'All 135 combinations preserve sum(caps) === B, category caps, and household pack limits.'
+        });
+
+        // Suite 2: Input validation (10 invalid edge cases)
+        var invalidCases = [
+          { budget: 1500, members: 2, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: 16000, members: 2, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: 5250, members: 2, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: 5000, members: 0, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: 5000, members: 6, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: NaN, members: 2, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: '', members: 2, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: -5000, members: 2, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: 5000, members: 2.5, diet: 'Vegetarian', priority: 'Affordability' },
+          { budget: 'abc', members: 'xyz', diet: 'Vegan', priority: 'Speed' }
+        ];
+        var invalidPassed = 0;
+        invalidCases.forEach(function (tc) {
+          var res = Engine.generatePlan(tc);
+          if (!res.ok && Array.isArray(res.errors) && res.errors.length > 0) {
+            invalidPassed++;
+          }
+        });
+        suites.push({
+          name: 'Invalid Input Guardrails (10 Malformed & Out-of-Bounds Cases)',
+          passed: invalidPassed,
+          total: invalidCases.length,
+          status: invalidPassed === invalidCases.length ? 'PASS' : 'FAIL',
+          details: 'Rejected ₹1,500, ₹16,000, ₹5,250, N=0, N=6, NaN, blank, negative, decimal N, and invalid strings.'
+        });
+
+        // Suite 3: Benchmark Regression Cases (BT-01, BT-02, BT-03)
+        var bt01 = Engine.generatePlan({ budget: 5000, members: 2, diet: 'Vegetarian', stockedKeys: ['rice'], priority: 'Affordability' });
+        var bt02 = Engine.generatePlan({ budget: 3500, members: 1, diet: 'Non-Vegetarian', stockedKeys: ['oil', 'spices'], priority: 'Convenience' });
+        var bt03 = Engine.generatePlan({ budget: 2000, members: 1, diet: 'Vegetarian', stockedKeys: [], priority: 'Affordability' });
+
+        var bt01Ok = bt01.ok && bt01.totalSpend === 2990 && bt01.remainingBuffer === 2010;
+        var bt02Ok = bt02.ok && bt02.totalSpend === 1638 && bt02.remainingBuffer === 1862;
+        var bt03Ok = bt03.ok && bt03.totalSpend === 1520 && bt03.remainingBuffer === 480 && bt03.totalSpend <= 2000;
+        var regPassed = (bt01Ok ? 1 : 0) + (bt02Ok ? 1 : 0) + (bt03Ok ? 1 : 0);
+        suites.push({
+          name: 'Benchmark Regression Scenarios (BT-01, BT-02, BT-03)',
+          passed: regPassed,
+          total: 3,
+          status: regPassed === 3 ? 'PASS' : 'FAIL',
+          details: 'BT-01: ₹2,990/₹2,010 exact; BT-02: ₹1,638/₹1,862 exact; BT-03: ₹1,520/₹480 (15-SKU Paneer inclusion verified).'
+        });
+
+        // Suite 4: Dietary Filter Integrity
+        var vegPlan = Engine.generatePlan({ budget: 15000, members: 5, diet: 'Vegetarian', stockedKeys: [], priority: 'Affordability' });
+        var eggPlan = Engine.generatePlan({ budget: 15000, members: 5, diet: 'Eggetarian', stockedKeys: [], priority: 'Affordability' });
+        var nonVegPlan = Engine.generatePlan({ budget: 15000, members: 5, diet: 'Non-Vegetarian', stockedKeys: [], priority: 'Affordability' });
+
+        var vegOk = (vegPlan.quantities['SKU-13'] || 0) === 0 && (vegPlan.quantities['SKU-15'] || 0) === 0;
+        var eggOk = (eggPlan.quantities['SKU-13'] || 0) > 0 && (eggPlan.quantities['SKU-15'] || 0) === 0;
+        var nonVegOk = (nonVegPlan.quantities['SKU-15'] || 0) > 0;
+        var dietPassed = (vegOk ? 1 : 0) + (eggOk ? 1 : 0) + (nonVegOk ? 1 : 0);
+        suites.push({
+          name: 'Dietary Filter Enforcement (Vegetarian / Eggetarian / Non-Veg)',
+          passed: dietPassed,
+          total: 3,
+          status: dietPassed === 3 ? 'PASS' : 'FAIL',
+          details: 'Vegetarian blocks Eggs & Chicken; Eggetarian allows Eggs and blocks Chicken; Non-Vegetarian unlocks all SKUs.'
+        });
+
+        // Suite 5: Pantry Stock Exclusion (All 12 toggles + Multi-item)
+        var pantryTotal = Data.PANTRY_TOGGLES.length + 1;
+        var pantryPassed = 0;
+        Data.PANTRY_TOGGLES.forEach(function (toggle) {
+          var p = Engine.generatePlan({ budget: 10000, members: 4, diet: 'Non-Vegetarian', stockedKeys: [toggle.key], priority: 'Variety' });
+          var matchingSkus = Data.CATALOGUE.filter(function (s) { return s.stockKey === toggle.key; });
+          var allZero = matchingSkus.every(function (s) { return (p.quantities[s.id] || 0) === 0; });
+          if (allZero) pantryPassed++;
+        });
+        var multiPantry = Engine.generatePlan({
+          budget: 10000,
+          members: 4,
+          diet: 'Non-Vegetarian',
+          stockedKeys: ['rice', 'atta', 'oil', 'spices', 'milk'],
+          priority: 'Variety'
+        });
+        var multiOk = ['SKU-01', 'SKU-02', 'SKU-09', 'SKU-10', 'SKU-12'].every(function (id) {
+          return (multiPantry.quantities[id] || 0) === 0;
+        });
+        if (multiOk) pantryPassed++;
+        suites.push({
+          name: 'Pantry Deduplication & Stocked Exclusion (13 Scenarios)',
+          passed: pantryPassed,
+          total: pantryTotal,
+          status: pantryPassed === pantryTotal ? 'PASS' : 'FAIL',
+          details: 'All 12 single-item pantry toggles and multi-item exclusion set stocked SKU quantities strictly to 0.'
+        });
+
+        // Suite 6: Manual Quantity Editor Constraint Checks
+        var editorTotal = 4;
+        var editorPassed = 0;
+        var baseEditPlan = Engine.generatePlan({ budget: 5000, members: 2, diet: 'Vegetarian', stockedKeys: ['rice'], priority: 'Affordability' });
+        var resOverHousehold = Engine.attemptQuantityChange(baseEditPlan, 'SKU-02', 1);
+        if (!resOverHousehold.allowed) editorPassed++;
+        var resOverCat = Engine.attemptQuantityChange(baseEditPlan, 'SKU-14', 1);
+        if (!resOverCat.allowed) editorPassed++;
+        var dec1 = Engine.attemptQuantityChange(baseEditPlan, 'SKU-14', -1);
+        var dec2 = dec1.allowed ? Engine.attemptQuantityChange(dec1.plan, 'SKU-14', -1) : { allowed: false };
+        var dec3 = dec2.allowed ? Engine.attemptQuantityChange(dec2.plan, 'SKU-14', -1) : { allowed: false };
+        if (dec3.allowed && dec3.plan.quantities['SKU-14'] === 0) editorPassed++;
+        var belowZero = dec3.allowed ? Engine.attemptQuantityChange(dec3.plan, 'SKU-14', -1) : { allowed: true };
+        if (!belowZero.allowed) editorPassed++;
+        suites.push({
+          name: 'Interactive Quantity Stepper Guardrails (4 Boundary Tests)',
+          passed: editorPassed,
+          total: editorTotal,
+          status: editorPassed === editorTotal ? 'PASS' : 'FAIL',
+          details: 'Blocked household cap overflow, category cap overflow, negative quantity, and permitted clean reduction to 0.'
+        });
+
+        // Suite 7: Financial Model Reconciliation
+        var ue = Finance.calculateUnitEconomics();
+        var proj100 = Finance.calculateThreeYearProjection(100);
+        var proj70 = Finance.calculateThreeYearProjection(70);
+        var proj130 = Finance.calculateThreeYearProjection(130);
+        var finChecks = [
+          ue.contributionPerBox === 550,
+          ue.grossMarginPct === 22,
+          ue.sixMonthLtv === 3300,
+          ue.ltvToCac === 9.4,
+          ue.year1BreakEvenOrders === 1310,
+          proj100.rows[0].revenue === 3750000 && proj100.rows[0].operatingSurplus === 105000,
+          proj100.rows[1].revenue === 9000000 && proj100.rows[1].operatingSurplus === 780000,
+          proj100.rows[2].revenue === 18000000 && proj100.rows[2].operatingSurplus === 1960000,
+          proj70.rows[0].orders === 1050 && proj130.rows[0].orders === 1950
+        ];
+        var finPassed = finChecks.filter(Boolean).length;
+        suites.push({
+          name: 'Financial Model & Sensitivity Reconciliation (9 Assertions)',
+          passed: finPassed,
+          total: finChecks.length,
+          status: finPassed === finChecks.length ? 'PASS' : 'FAIL',
+          details: 'Verified ₹2,500 AOV, 22% margin, 9.4× LTV:CAC, 1,310 break-even orders, 3-year P&L, and 70%–130% sensitivity.'
+        });
+
+        var totalAssertions = suites.reduce(function (s, item) { return s + item.total; }, 0);
+        var totalPassed = suites.reduce(function (s, item) { return s + item.passed; }, 0);
+
+        return {
+          overallPass: totalPassed === totalAssertions,
+          totalPassed: totalPassed,
+          totalAssertions: totalAssertions,
+          suites: suites
+        };
+      }
+
+      root.BB_QA = {
+        runAllTests: runAllTests
+      };
+    })(window);
+
+    /* =========================================================================
+       MODULE 5: DOM & PRINT UI RENDERER (Safe createElement & textContent)
+       ========================================================================= */
+    (function (root) {
+      'use strict';
+
+      var Data = root.BB_DATA;
+      var Engine = root.BB_ENGINE;
+
+      function clearEl(el) {
+        while (el && el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+
+      function createEl(tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (typeof text === 'string') el.textContent = text;
+        return el;
+      }
+
+      function showToast(message, isWarn) {
+        var container = document.getElementById('toast-container');
+        if (!container) return;
+        var toast = createEl('div', isWarn ? 'toast toast-warn' : 'toast', message);
+        toast.setAttribute('role', 'status');
+        container.appendChild(toast);
+        setTimeout(function () {
+          if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+          }
+        }, 4200);
+      }
+
+      function renderPantryToggles(stockedKeys, onToggle) {
+        var host = document.getElementById('pantry-toggle-grid');
+        if (!host) return;
+        clearEl(host);
+
+        Data.PANTRY_TOGGLES.forEach(function (item) {
+          var active = stockedKeys.indexOf(item.key) !== -1;
+          var btn = createEl('button', 'stock-chip', (active ? '✓ ' : '+ ') + item.label);
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            onToggle(item.key);
+          });
+          host.appendChild(btn);
+        });
+      }
+
+      function renderValidationErrors(errors) {
+        var box = document.getElementById('config-error-box');
+        if (!box) return;
+        clearEl(box);
+        if (!errors || errors.length === 0) {
+          box.hidden = true;
+          return;
+        }
+        box.hidden = false;
+        errors.forEach(function (err) {
+          var p = createEl('div', '', '• ' + err);
+          box.appendChild(p);
+        });
+      }
+
+      function renderPlanResults(plan, onQtyChange) {
+        if (!plan || !plan.ok) return;
+
+        var summaryHost = document.getElementById('result-input-summary');
+        if (summaryHost) {
+          clearEl(summaryHost);
+          var stockedText = plan.inputs.stockedKeys.length > 0
+            ? plan.inputs.stockedKeys.join(', ')
+            : 'None';
+          var pills = [
+            'Budget: ' + Engine.formatINR(plan.inputs.budget),
+            'Household: ' + plan.inputs.members + (plan.inputs.members === 1 ? ' Member' : ' Members'),
+            'Diet: ' + plan.inputs.diet,
+            'Priority: ' + plan.inputs.priority,
+            'Stocked at Home: ' + stockedText
+          ];
+          pills.forEach(function (txt) {
+            summaryHost.appendChild(createEl('span', 'badge-pill badge-neutral', txt));
+          });
+        }
+
+        var kpiBudget = document.getElementById('kpi-monthly-budget');
+        var kpiSpend = document.getElementById('kpi-planned-spend');
+        var kpiBuffer = document.getElementById('kpi-remaining-buffer');
+        var kpiDaily = document.getElementById('kpi-daily-person');
+        var kpiDailySub = document.getElementById('kpi-daily-household');
+
+        if (kpiBudget) kpiBudget.textContent = Engine.formatINR(plan.inputs.budget);
+        if (kpiSpend) kpiSpend.textContent = Engine.formatINR(plan.totalSpend);
+        if (kpiBuffer) kpiBuffer.textContent = Engine.formatINR(plan.remainingBuffer);
+        if (kpiDaily) kpiDaily.textContent = Engine.formatINR(plan.dailyPerPerson, 2);
+        if (kpiDailySub) kpiDailySub.textContent = Engine.formatINR(plan.dailyHousehold, 2) + ' / household / day';
+
+        var barHost = document.getElementById('allocation-bar');
+        var legendHost = document.getElementById('allocation-legend');
+        if (barHost && legendHost) {
+          clearEl(barHost);
+          clearEl(legendHost);
+          plan.categoryBreakdown.forEach(function (cat) {
+            var seg = createEl('div', cat.colorClass);
+            seg.style.width = cat.share + '%';
+            seg.title = cat.name + ': ' + cat.share + '% (' + Engine.formatINR(cat.cap) + ')';
+            barHost.appendChild(seg);
+
+            var leg = createEl('span', 'legend-item');
+            var dot = createEl('span', 'legend-dot');
+            dot.style.backgroundColor = cat.hex;
+            leg.appendChild(dot);
+            leg.appendChild(document.createTextNode(cat.name + ' (' + cat.share + '%)'));
+            legendHost.appendChild(leg);
+          });
+        }
+
+        var catBody = document.getElementById('category-table-body');
+        if (catBody) {
+          clearEl(catBody);
+          plan.categoryBreakdown.forEach(function (cat) {
+            var tr = document.createElement('tr');
+            tr.appendChild(createEl('td', '', cat.name));
+            tr.appendChild(createEl('td', 'num', cat.share + '%'));
+            tr.appendChild(createEl('td', 'num', Engine.formatINR(cat.cap)));
+            tr.appendChild(createEl('td', 'num', Engine.formatINR(cat.spend)));
+            tr.appendChild(createEl('td', 'num', Engine.formatINR(cat.buffer)));
+            catBody.appendChild(tr);
+          });
+        }
+
+        var basketBody = document.getElementById('basket-table-body');
+        if (basketBody) {
+          clearEl(basketBody);
+          plan.basketLines.forEach(function (line) {
+            var tr = document.createElement('tr');
+
+            var tdItem = createEl('td');
+            var titleDiv = createEl('strong', '', line.sku.name);
+            var metaDiv = createEl('div', 'form-hint', line.sku.id + ' • Max ' + line.maxQty + ' packs');
+            if (line.sku.convenience) {
+              metaDiv.textContent += ' • Quick-Prep';
+            }
+            tdItem.appendChild(titleDiv);
+            tdItem.appendChild(metaDiv);
+
+            var tdCat = createEl('td', '', line.categoryName);
+            var tdPack = createEl('td', '', line.sku.pack);
+            var tdPrice = createEl('td', 'num', Engine.formatINR(line.sku.price));
+
+            var tdQty = createEl('td', 'num');
+            var stepper = createEl('div', 'qty-stepper');
+            var btnMinus = createEl('button', 'qty-btn', '−');
+            btnMinus.type = 'button';
+            btnMinus.setAttribute('aria-label', 'Decrease quantity of ' + line.sku.name);
+            btnMinus.addEventListener('click', function () {
+              onQtyChange(line.sku.id, -1);
+            });
+
+            var valSpan = createEl('span', 'qty-val', String(line.qty));
+
+            var btnPlus = createEl('button', 'qty-btn', '+');
+            btnPlus.type = 'button';
+            btnPlus.setAttribute('aria-label', 'Increase quantity of ' + line.sku.name);
+            btnPlus.addEventListener('click', function () {
+              onQtyChange(line.sku.id, 1);
+            });
+
+            stepper.appendChild(btnMinus);
+            stepper.appendChild(valSpan);
+            stepper.appendChild(btnPlus);
+            tdQty.appendChild(stepper);
+
+            var tdSub = createEl('td', 'num', Engine.formatINR(line.subtotal));
+
+            tr.appendChild(tdItem);
+            tr.appendChild(tdCat);
+            tr.appendChild(tdPack);
+            tr.appendChild(tdPrice);
+            tr.appendChild(tdQty);
+            tr.appendChild(tdSub);
+            basketBody.appendChild(tr);
+          });
+        }
+
+        var exclHost = document.getElementById('excluded-items-list');
+        if (exclHost) {
+          clearEl(exclHost);
+          if (plan.excludedItems.length === 0) {
+            exclHost.appendChild(createEl('span', 'form-hint', 'No items excluded for this configuration.'));
+          } else {
+            plan.excludedItems.forEach(function (ex) {
+              var badge = createEl('span', 'badge-pill badge-amber', ex.sku.name + ' (' + ex.reason + ')');
+              exclHost.appendChild(badge);
+            });
+          }
+        }
+
+        var insightHost = document.getElementById('smart-insights-list');
+        if (insightHost) {
+          clearEl(insightHost);
+          plan.insights.forEach(function (text) {
+            insightHost.appendChild(createEl('li', '', text));
+          });
+        }
+
+        syncPrintSheet(plan);
+      }
+
+      function syncPrintSheet(plan) {
+        var pMeta = document.getElementById('print-timestamp');
+        if (pMeta) {
+          pMeta.textContent = 'Generated: ' + new Date().toLocaleString('en-IN');
+        }
+
+        var pSummary = document.getElementById('print-config-summary');
+        if (pSummary) {
+          pSummary.textContent =
+            'Monthly Budget: ' + Engine.formatINR(plan.inputs.budget) +
+            ' | Household Size: ' + plan.inputs.members +
+            ' | Dietary Preference: ' + plan.inputs.diet +
+            ' | Priority: ' + plan.inputs.priority +
+            ' | Stocked Exclusions: ' + (plan.inputs.stockedKeys.length ? plan.inputs.stockedKeys.join(', ') : 'None') +
+            ' | Daily Household: ' + Engine.formatINR(plan.dailyHousehold, 2) +
+            ' | Daily/Person: ' + Engine.formatINR(plan.dailyPerPerson, 2);
+        }
+
+        var pCatBody = document.getElementById('print-category-body');
+        if (pCatBody) {
+          clearEl(pCatBody);
+          plan.categoryBreakdown.forEach(function (cat) {
+            var tr = document.createElement('tr');
+            tr.appendChild(createEl('td', '', cat.name));
+            tr.appendChild(createEl('td', 'num', cat.share + '%'));
+            tr.appendChild(createEl('td', 'num', Engine.formatINR(cat.cap)));
+            tr.appendChild(createEl('td', 'num', Engine.formatINR(cat.spend)));
+            tr.appendChild(createEl('td', 'num', Engine.formatINR(cat.buffer)));
+            pCatBody.appendChild(tr);
+          });
+        }
+
+        var pBasketBody = document.getElementById('print-basket-body');
+        if (pBasketBody) {
+          clearEl(pBasketBody);
+          plan.basketLines.filter(function (l) { return l.qty > 0; }).forEach(function (line) {
+            var tr = document.createElement('tr');
+            tr.appendChild(createEl('td', '', line.sku.name + ' (' + line.sku.pack + ')'));
+            tr.appendChild(createEl('td', '', line.categoryName));
+            tr.appendChild(createEl('td', 'num', String(line.qty)));
+            tr.appendChild(createEl('td', 'num', Engine.formatINR(line.sku.price)));
+            tr.appendChild(createEl('td', 'num', Engine.formatINR(line.subtotal)));
+            pBasketBody.appendChild(tr);
+          });
+        }
+
+        var pTotals = document.getElementById('print-totals-line');
+        if (pTotals) {
+          pTotals.textContent =
+            'Monthly Budget: ' + Engine.formatINR(plan.inputs.budget) +
+            '   |   Planned Basket Spend: ' + Engine.formatINR(plan.totalSpend) +
+            '   |   Remaining Budget Headroom: ' + Engine.formatINR(plan.remainingBuffer);
+        }
+
+        var pInsights = document.getElementById('print-insights-list');
+        if (pInsights) {
+          clearEl(pInsights);
+          plan.insights.forEach(function (txt) {
+            pInsights.appendChild(createEl('li', '', txt));
+          });
+        }
+      }
+
+      function renderFinancialModel(projection) {
+        var tbody = document.getElementById('pnl-table-body');
+        var label = document.getElementById('sensitivity-label');
+        if (label) {
+          label.textContent = projection.volumePct + '% of Base Order Volume';
+        }
+        if (!tbody) return;
+        clearEl(tbody);
+
+        projection.rows.forEach(function (row) {
+          var tr = document.createElement('tr');
+          tr.appendChild(createEl('td', '', row.year));
+          tr.appendChild(createEl('td', 'num', row.orders.toLocaleString('en-IN')));
+          tr.appendChild(createEl('td', 'num', Engine.formatINR(row.revenue)));
+          tr.appendChild(createEl('td', 'num', Engine.formatINR(row.variableCost)));
+          tr.appendChild(createEl('td', 'num', Engine.formatINR(row.grossContribution)));
+          tr.appendChild(createEl('td', 'num', Engine.formatINR(row.fixedMarketing)));
+          var tdEbitda = createEl('td', 'num', Engine.formatINR(row.operatingSurplus));
+          tdEbitda.style.fontWeight = '700';
+          tdEbitda.style.color = row.operatingSurplus >= 0 ? '#15803d' : '#b91c1c';
+          tr.appendChild(tdEbitda);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderIntegrityLog() {
+        var tbody = document.getElementById('integrity-log-body');
+        if (!tbody) return;
+        clearEl(tbody);
+        Data.INTEGRITY_LOG.forEach(function (entry) {
+          var tr = document.createElement('tr');
+          tr.appendChild(createEl('td', '', entry.type));
+          tr.appendChild(createEl('td', '', entry.flaw));
+          tr.appendChild(createEl('td', '', entry.correction));
+          var tdStatus = createEl('td');
+          tdStatus.appendChild(createEl('span', 'badge-pill badge-green', entry.status));
+          tr.appendChild(tdStatus);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderQaResults(qaReport) {
+        var summaryEl = document.getElementById('qa-overall-badge');
+        var tbody = document.getElementById('qa-results-body');
+        if (summaryEl) {
+          summaryEl.className = qaReport.overallPass ? 'status-pass' : 'status-fail';
+          summaryEl.textContent = (qaReport.overallPass ? 'OVERALL: PASS (' : 'OVERALL: FAIL (') +
+            qaReport.totalPassed + '/' + qaReport.totalAssertions + ' assertions passed)';
+        }
+        if (!tbody) return;
+        clearEl(tbody);
+        qaReport.suites.forEach(function (suite) {
+          var tr = document.createElement('tr');
+          tr.appendChild(createEl('td', '', suite.name));
+          tr.appendChild(createEl('td', 'num', suite.passed + '/' + suite.total));
+          var tdStatus = createEl('td');
+          tdStatus.appendChild(createEl('span', suite.status === 'PASS' ? 'status-pass' : 'status-fail', suite.status));
+          tr.appendChild(tdStatus);
+          tr.appendChild(createEl('td', '', suite.details));
+          tbody.appendChild(tr);
+        });
+      }
+
+      root.BB_UI = {
+        showToast: showToast,
+        renderPantryToggles: renderPantryToggles,
+        renderValidationErrors: renderValidationErrors,
+        renderPlanResults: renderPlanResults,
+        renderFinancialModel: renderFinancialModel,
+        renderIntegrityLog: renderIntegrityLog,
+        renderQaResults: renderQaResults
+      };
+    })(window);
+
+    /* =========================================================================
+       MODULE 6: APPLICATION CONTROLLER & EVENT WIRING
+       ========================================================================= */
+    (function (root) {
+      'use strict';
+
+      var Engine = root.BB_ENGINE;
+      var Finance = root.BB_FINANCE;
+      var QA = root.BB_QA;
+      var UI = root.BB_UI;
+
+      var DEFAULT_INPUTS = {
+        budget: 5000,
+        members: 2,
+        diet: 'Vegetarian',
+        stockedKeys: ['rice'],
+        priority: 'Affordability'
+      };
+
+      var state = {
+        draftInputs: Object.assign({}, DEFAULT_INPUTS, { stockedKeys: DEFAULT_INPUTS.stockedKeys.slice() }),
+        activePlan: null,
+        financialScenario: 100,
+        qaResults: null
+      };
+
+      function markStaleIfNeeded() {
+        var staleBanner = document.getElementById('stale-plan-banner');
+        if (!staleBanner || !state.activePlan) return;
+        var active = state.activePlan.inputs;
+        var draft = state.draftInputs;
+        var sameStock =
+          active.stockedKeys.length === draft.stockedKeys.length &&
+          active.stockedKeys.every(function (k) { return draft.stockedKeys.indexOf(k) !== -1; });
+
+        var isSame =
+          Number(draft.budget) === active.budget &&
+          Number(draft.members) === active.members &&
+          draft.diet === active.diet &&
+          draft.priority === active.priority &&
+          sameStock;
+
+        staleBanner.hidden = isSame;
+      }
+
+      function syncFormControlsFromDraft() {
+        var budgetNum = document.getElementById('input-budget-number');
+        var budgetSlider = document.getElementById('input-budget-slider');
+        if (budgetNum) budgetNum.value = state.draftInputs.budget;
+        if (budgetSlider) budgetSlider.value = state.draftInputs.budget;
+
+        document.querySelectorAll('[data-preset-budget]').forEach(function (btn) {
+          var val = Number(btn.getAttribute('data-preset-budget'));
+          btn.classList.toggle('is-active', val === Number(state.draftInputs.budget));
+        });
+
+        document.querySelectorAll('[data-member-btn]').forEach(function (btn) {
+          var val = Number(btn.getAttribute('data-member-btn'));
+          btn.setAttribute('aria-pressed', val === Number(state.draftInputs.members) ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-diet-btn]').forEach(function (btn) {
+          var val = btn.getAttribute('data-diet-btn');
+          btn.setAttribute('aria-pressed', val === state.draftInputs.diet ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-priority-btn]').forEach(function (btn) {
+          var val = btn.getAttribute('data-priority-btn');
+          btn.setAttribute('aria-pressed', val === state.draftInputs.priority ? 'true' : 'false');
+        });
+
+        UI.renderPantryToggles(state.draftInputs.stockedKeys, handleToggleStock);
+      }
+
+      function handleToggleStock(key) {
+        var idx = state.draftInputs.stockedKeys.indexOf(key);
+        if (idx === -1) {
+          state.draftInputs.stockedKeys.push(key);
+        } else {
+          state.draftInputs.stockedKeys.splice(idx, 1);
+        }
+        UI.renderPantryToggles(state.draftInputs.stockedKeys, handleToggleStock);
+        markStaleIfNeeded();
+      }
+
+      function runPlanGeneration(silentToast) {
+        var result = Engine.generatePlan(state.draftInputs);
+        if (!result.ok) {
+          UI.renderValidationErrors(result.errors);
+          UI.showToast('Please fix the highlighted configuration input.', true);
+          return;
+        }
+        UI.renderValidationErrors([]);
+        state.activePlan = result;
+        var staleBanner = document.getElementById('stale-plan-banner');
+        if (staleBanner) staleBanner.hidden = true;
+
+        UI.renderPlanResults(state.activePlan, handleManualQtyChange);
+        if (!silentToast) {
+          UI.showToast('Monthly grocery plan updated (' + Engine.formatINR(result.totalSpend) + ' planned).');
+        }
+      }
+
+      function handleManualQtyChange(skuId, delta) {
+        var outcome = Engine.attemptQuantityChange(state.activePlan, skuId, delta);
+        if (!outcome.allowed) {
+          UI.showToast(outcome.reason, true);
+          return;
+        }
+        state.activePlan = outcome.plan;
+        UI.renderPlanResults(state.activePlan, handleManualQtyChange);
+      }
+
+      function init() {
+        var navToggle = document.getElementById('nav-toggle');
+        var primaryNav = document.getElementById('primary-nav');
+        if (navToggle && primaryNav) {
+          navToggle.addEventListener('click', function () {
+            var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            primaryNav.classList.toggle('is-open', !expanded);
+          });
+        }
+
+        var budgetNum = document.getElementById('input-budget-number');
+        var budgetSlider = document.getElementById('input-budget-slider');
+        if (budgetNum) {
+          budgetNum.addEventListener('input', function () {
+            state.draftInputs.budget = budgetNum.value === '' ? '' : Number(budgetNum.value);
+            if (budgetSlider && Number.isFinite(Number(budgetNum.value))) {
+              budgetSlider.value = Math.min(15000, Math.max(2000, Number(budgetNum.value)));
+            }
+            markStaleIfNeeded();
+          });
+        }
+        if (budgetSlider) {
+          budgetSlider.addEventListener('input', function () {
+            var val = Number(budgetSlider.value);
+            state.draftInputs.budget = val;
+            if (budgetNum) budgetNum.value = val;
+            syncFormControlsFromDraft();
+            markStaleIfNeeded();
+          });
+        }
+
+        document.querySelectorAll('[data-preset-budget]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.draftInputs.budget = Number(btn.getAttribute('data-preset-budget'));
+            syncFormControlsFromDraft();
+            markStaleIfNeeded();
+          });
+        });
+
+        document.querySelectorAll('[data-member-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.draftInputs.members = Number(btn.getAttribute('data-member-btn'));
+            syncFormControlsFromDraft();
+            markStaleIfNeeded();
+          });
+        });
+
+        document.querySelectorAll('[data-diet-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.draftInputs.diet = btn.getAttribute('data-diet-btn');
+            syncFormControlsFromDraft();
+            markStaleIfNeeded();
+          });
+        });
+
+        document.querySelectorAll('[data-priority-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.draftInputs.priority = btn.getAttribute('data-priority-btn');
+            syncFormControlsFromDraft();
+            markStaleIfNeeded();
+          });
+        });
+
+        var generateBtn = document.getElementById('btn-generate-plan');
+        if (generateBtn) {
+          generateBtn.addEventListener('click', function () {
+            runPlanGeneration(false);
+          });
+        }
+        var staleRecalcBtn = document.getElementById('btn-stale-recalc');
+        if (staleRecalcBtn) {
+          staleRecalcBtn.addEventListener('click', function () {
+            runPlanGeneration(false);
+          });
+        }
+
+        var demoBtn = document.getElementById('btn-load-demo');
+        if (demoBtn) {
+          demoBtn.addEventListener('click', function () {
+            state.draftInputs = {
+              budget: 7500,
+              members: 3,
+              diet: 'Eggetarian',
+              stockedKeys: ['rice', 'oil'],
+              priority: 'Variety'
+            };
+            syncFormControlsFromDraft();
+            runPlanGeneration(false);
+          });
+        }
+
+        var resetBtn = document.getElementById('btn-reset-plan');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            state.draftInputs = Object.assign({}, DEFAULT_INPUTS, { stockedKeys: DEFAULT_INPUTS.stockedKeys.slice() });
+            syncFormControlsFromDraft();
+            runPlanGeneration(false);
+          });
+        }
+
+        var printBtn = document.getElementById('btn-print-report');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            if (typeof window.print === 'function') {
+              window.print();
+            }
+          });
+        }
+
+        var sensSlider = document.getElementById('sensitivity-slider');
+        if (sensSlider) {
+          sensSlider.addEventListener('input', function () {
+            state.financialScenario = Number(sensSlider.value);
+            UI.renderFinancialModel(Finance.calculateThreeYearProjection(state.financialScenario));
+          });
+        }
+
+        var runQaBtn = document.getElementById('btn-run-qa');
+        if (runQaBtn) {
+          runQaBtn.addEventListener('click', function () {
+            state.qaResults = QA.runAllTests();
+            UI.renderQaResults(state.qaResults);
+            UI.showToast('Automated QA completed: ' + state.qaResults.totalPassed + '/' + state.qaResults.totalAssertions + ' checks passed.');
+          });
+        }
+
+        // Initial render on load
+        syncFormControlsFromDraft();
+        runPlanGeneration(true);
+        UI.renderFinancialModel(Finance.calculateThreeYearProjection(100));
+        UI.renderIntegrityLog();
+        state.qaResults = QA.runAllTests();
+        UI.renderQaResults(state.qaResults);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })(window);
+  </script>
+</body>
+</html>
